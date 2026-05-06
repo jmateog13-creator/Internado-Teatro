@@ -103,28 +103,43 @@ function renderDashboard() {
   };
 
   const grid = tpl.querySelector('#games-grid');
-  GAMES.forEach(game => {
+  
+  const silentChars = ['boris', 'precious', 'zakariae', 'ouweys'];
+  if (silentChars.includes(state.characterId)) {
     const btn = document.createElement('button');
     btn.className = 'glass-card';
-    
-    const key = `${state.characterId}-${state.sceneId}-${game.id}`;
-    const isDone = completedGames[key];
-    
-    if (isDone) {
-      btn.style.borderColor = '#22c55e';
-      btn.style.boxShadow = '0 0 15px rgba(34, 197, 94, 0.2)';
-      btn.innerHTML = `<h3>${game.title}</h3><p>${game.desc}</p><div style="color:#22c55e; margin-top:1rem; font-weight:bold; display:flex; align-items:center"><span style="margin-right:5px">✔</span> Completat</div>`;
-    } else {
-      btn.innerHTML = `<h3>${game.title}</h3><p>${game.desc}</p>`;
-    }
-    
+    btn.style.gridColumn = '1 / -1';
+    btn.innerHTML = `<h3>📖 Llegir tota l'escena</h3><p>Com que el teu personatge actua però no parla, la teva tasca és llegir i entendre tota l'escena on participes.</p>`;
     btn.onclick = () => {
-      state.gameId = game.id;
+      state.gameId = 'llegir-escena';
       state.currentLineIdx = 0;
       navigate('game');
     };
     grid.appendChild(btn);
-  });
+  } else {
+    GAMES.forEach(game => {
+      const btn = document.createElement('button');
+      btn.className = 'glass-card';
+      
+      const key = `${state.characterId}-${state.sceneId}-${game.id}`;
+      const isDone = completedGames[key];
+      
+      if (isDone) {
+        btn.style.borderColor = '#22c55e';
+        btn.style.boxShadow = '0 0 15px rgba(34, 197, 94, 0.2)';
+        btn.innerHTML = `<h3>${game.title}</h3><p>${game.desc}</p><div style="color:#22c55e; margin-top:1rem; font-weight:bold; display:flex; align-items:center"><span style="margin-right:5px">✔</span> Completat</div>`;
+      } else {
+        btn.innerHTML = `<h3>${game.title}</h3><p>${game.desc}</p>`;
+      }
+      
+      btn.onclick = () => {
+        state.gameId = game.id;
+        state.currentLineIdx = 0;
+        navigate('game');
+      };
+      grid.appendChild(btn);
+    });
+  }
 
   appContainer.appendChild(tpl);
 }
@@ -155,12 +170,28 @@ function runGameLogic() {
   
   if (!line && state.gameId !== 'timeline') {
     saveProgress();
-    area.innerHTML = `<h2>Molt bé! Has acabat l'escena.</h2><button class="game-btn mt-4" onclick="navigate('dashboard')">Tornar al menú</button>`;
+    area.innerHTML = `<h2>Molt bé! Has acabat.</h2><button class="game-btn mt-4" onclick="navigate('dashboard')">Tornar al menú</button>`;
     return;
   }
 
-  const headerHtml = `<h2>${GAMES.find(g=>g.id===state.gameId).title}</h2><p>Rèplica ${state.currentLineIdx + 1} de ${scene.linies.length}</p>`;
+  let title = "Llegir Escena";
+  if (state.gameId !== 'llegir-escena') {
+    title = GAMES.find(g=>g.id===state.gameId).title;
+  }
+  const headerHtml = `<h2>${title}</h2><p>Part ${state.currentLineIdx + 1} de ${scene.linies.length}</p>`;
   
+  // ==========================================
+  // GAME: LLEGIR ESCENA (Silent characters)
+  // ==========================================
+  if (state.gameId === 'llegir-escena') {
+    const linesHtml = line.text.split('\\n').map(l => `<p style="margin-bottom:1rem; font-size:1.2rem; line-height:1.6; text-align:left;">${l}</p>`).join('');
+    area.innerHTML = `${headerHtml}<div class="glass-panel mt-4" style="max-height:60vh; overflow-y:auto; padding:2rem;">
+      ${linesHtml}
+    </div>
+    <button class="game-btn mt-4" style="width:100%" onclick="nextLine()">He llegit aquesta part!</button>`;
+    return;
+  }
+
   // ==========================================
   // GAME 0: IMPROVISACIÓ D'EMERGÈNCIA
   // ==========================================
