@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Internat La Plana - Memorització</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  
+  <div class="bg-decoration"></div>
+  
+  <main id="app-container" class="container">
+    <!-- Views will be injected here by JS -->
+  </main>
+
+  <!-- Templates -->
+  <template id="tpl-landing">
+    <div class="view-header" style="margin-top: 10vh;">
+      <div class="avatar" style="width: 80px; height: 80px; font-size: 3rem; margin-bottom: 2rem;">🎭</div>
+      <h1>L'Internat La Plana</h1>
+      <h2 style="color: var(--color-brand-light); font-weight: 500; font-size: 1.5rem; margin-bottom: 2rem;">Entrenament d'Actors</h2>
+      <div class="glass-card" style="max-width: 600px; margin: 0 auto 3rem auto; text-align: center; font-size: 1.1rem; line-height: 1.6;">
+        <p>Benvingut/da a la plataforma oficial d'entrenament per a l'obra <strong>L'Internat La Plana</strong>.</p>
+        <p>Aquesta aplicació t'ajudarà a memoritzar el teu guió mitjançant 7 minijocs interactius de velocitat, memòria i retenció.</p>
+        <p>Tria el teu personatge, selecciona l'escena i domina les teves rèpliques!</p>
+      </div>
+      <button class="game-btn" onclick="navigate('characters')" style="font-size: 1.3rem; padding: 1.2rem 3rem;">Començar Entrenament</button>
+    </div>
+  </template>
+
+  <template id="tpl-character-selector">
+    <div class="view-header">
+      <h1>Tria el teu Personatge</h1>
+      <p>Selecciona quin paper interpretaràs.</p>
+    </div>
+    <div id="character-grid" class="grid-4"></div>
+  </template>
+
+  <template id="tpl-scene-selector">
+    <button class="btn-back" onclick="navigate('characters')">← Tornar a l'inici</button>
+    <div class="view-header">
+      <h1 id="scene-selector-title"></h1>
+      <p>Selecciona una escena per començar</p>
+    </div>
+    <div id="scene-grid" class="grid-3"></div>
+  </template>
+
+  <template id="tpl-dashboard">
+    <button class="btn-back" id="btn-back-dashboard">← Tornar</button>
+    <div class="dashboard-header glass-panel">
+      <div>
+        <h1 id="dash-scene-title"></h1>
+        <p id="dash-scene-info"></p>
+      </div>
+    </div>
+    <div class="view-header" style="text-align: left;">
+      <h2>Minijocs d'entrenament</h2>
+    </div>
+    <div id="games-grid" class="grid-4"></div>
+  </template>
+
+  <template id="tpl-game-container">
+    <button class="btn-back" id="btn-back-game">← Tornar al Dashboard</button>
+    <div id="game-area" class="game-area"></div>
+  </template>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
